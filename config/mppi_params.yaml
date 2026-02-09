@@ -4,9 +4,9 @@ mppi_controller:
     min_accel: -3.0
     max_accel: 3.0
     min_speed: 0.0
-    target_speed: 2.5
+    target_speed: 4.0
     q_dist: 10.0
-    q_v: 4.0
+    q_v: 0.5
     q_lat: 0.0
     q_u: 0.1
     q_du: 0.1

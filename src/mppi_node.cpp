@@ -15,8 +15,8 @@ public:
     MPPINode() : Node("mppi_controller") {
         load_parameters();
 
-        // K=3000, T=30 (약 0.6초 예측 - 반응성 향상)
-        solver_ = std::make_unique<mppi::MPPISolver>(3000, 30, mppi_params_);
+        // K=3000, T=60 (약 1.2초 예측 - 반응성 향상)
+        solver_ = std::make_unique<mppi::MPPISolver>(3000, 60, mppi_params_);
 
         drive_pub_ = this->create_publisher<ackermann_msgs::msg::AckermannDriveStamped>(drive_topic_, 10);
         vis_pub_ = this->create_publisher<visualization_msgs::msg::MarkerArray>("/mppi_viz", 10);
