@@ -35,25 +35,14 @@ struct Params {
     float max_speed;
     
     // Cost Weights
-    float q_dist;       // 경로와의 거리 오차 (Main)
-    float q_v;          // 속도 오차 (Main)
-    float q_lat;        // 횡방향 가속도 (일단 0으로 설정 예정)
-    float q_u;          // 입력 크기
-    float q_du;         // 입력 변화율
-    float q_collision;  // 충돌 비용 (일단 0으로 설정 예정)
+    float q_dist;
+    float q_v;
+    float q_lat;
+    float q_u;
+    float q_du;
+    float q_collision;
     float collision_radius;
 };
-
-namespace kernels {
-    HOST_DEVICE float angle_normalize(float angle);
-    HOST_DEVICE State update_dynamics(const State& s, const Control& u, const Params& p);
-    HOST_DEVICE float compute_cost(
-        const State& s,
-        const float* ref_xs, const float* ref_ys, const float* ref_vs, int path_len,
-        const float* scan_ranges, int scan_len, float scan_angle_min, float scan_angle_inc, const State& robot_pose,
-        const Control& u, const Control& u_prev,
-        const Params& p);
-} // namespace kernels
 
 class MPPISolver {
 public:
@@ -82,7 +71,8 @@ private:
     std::vector<Control> prev_controls_;
     std::vector<float> ref_xs_, ref_ys_, ref_yaws_, ref_vs_;
     std::vector<float> scan_ranges_;
-    float scan_angle_min_, scan_angle_inc_;
+    float scan_angle_min_;
+    float scan_angle_inc_;
 };
 } // namespace mppi
 #endif
