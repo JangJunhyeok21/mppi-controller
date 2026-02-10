@@ -15,8 +15,8 @@ public:
     MPPINode() : Node("mppi_controller") {
         load_parameters();
 
-        // K=3000, T=60 (약 1.2초 예측 - 반응성 향상)
-        solver_ = std::make_unique<mppi::MPPISolver>(3000, 60, mppi_params_);
+        // K=3000, T=100 (약 2초 예측 - 반응성 향상)
+        solver_ = std::make_unique<mppi::MPPISolver>(3000, 100, mppi_params_);
 
         drive_pub_ = this->create_publisher<ackermann_msgs::msg::AckermannDriveStamped>(drive_topic_, 10);
         vis_pub_ = this->create_publisher<visualization_msgs::msg::MarkerArray>("/mppi_viz", 10);
@@ -42,6 +42,7 @@ private:
         this->declare_parameter("max_accel", 3.0);
         this->declare_parameter("min_speed", 0.0);
         this->declare_parameter("target_speed", 2.5); // 적당한 속도로 시작
+        this->declare_parameter("max_speed", 5.0);
         
         // --- [중요] 고착 해결을 위한 가중치 설정 ---
         this->declare_parameter("q_dist", 10.0);  // 경로 따라가기 (Main)
@@ -57,7 +58,7 @@ private:
         this->declare_parameter("collision_radius", 0.2);
 
         this->declare_parameter("odom_topic", "/odom0"); 
-        this->declare_parameter("scan_topic", "/scan");
+        this->declare_parameter("scan_topic", "/scan0");
         this->declare_parameter("drive_topic", "/ackermann_cmd0");
         this->declare_parameter("path_topic", "/center_path");
 
@@ -73,6 +74,7 @@ private:
         mppi_params_.max_accel = this->get_parameter("max_accel").as_double();
         mppi_params_.min_speed = this->get_parameter("min_speed").as_double();
         mppi_params_.target_speed = this->get_parameter("target_speed").as_double();
+        mppi_params_.max_speed = this->get_parameter("max_speed").as_double();
         
         mppi_params_.q_dist = this->get_parameter("q_dist").as_double();
         mppi_params_.q_v = this->get_parameter("q_v").as_double();
@@ -139,6 +141,12 @@ private:
         drive_msg.drive.acceleration = u.accel;
         
         float v_cmd = current_state_.v + u.accel * mppi_params_.dt;
+
+        if (v_cmd > mppi_params_.max_speed) {
+            v_cmd = mppi_params_.max_speed;
+        }
+        
+        // 최소 속도 제한 (기존 코드)
         drive_msg.drive.speed = std::max(mppi_params_.min_speed, v_cmd);
         
         drive_pub_->publish(drive_msg);

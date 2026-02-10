@@ -13,7 +13,10 @@ find_package(visualization_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(OpenMP REQUIRED) # OpenMP 찾기
 
-add_executable(mppi_node src/mppi_node.cpp)
+add_executable(mppi_node
+  src/mppi_node.cpp
+  src/mppi_core.cpp
+)
 target_include_directories(mppi_node PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>)
