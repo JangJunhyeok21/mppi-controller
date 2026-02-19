@@ -49,8 +49,8 @@ private:
         this->declare_parameter("q_v", 4.0);      // 속도 내기 (Main) - 값을 높여서 앞으로 가게 유도
         
         // ** 방해 요소 모두 끄기 **
-        this->declare_parameter("q_lat", 0.0);       // 코너 감속 OFF
-        this->declare_parameter("q_collision", 0.0); // 충돌 방지 OFF
+        this->declare_parameter("q_lat", 6.0);
+        this->declare_parameter("q_collision", 3.8);
         
         // 부드러운 주행
         this->declare_parameter("q_u", 0.1);
